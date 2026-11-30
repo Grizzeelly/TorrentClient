@@ -103,7 +103,7 @@
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(524, 122);
+            tabPage2.Size = new Size(541, 125);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "tabPage2";
             tabPage2.UseVisualStyleBackColor = true;
@@ -125,7 +125,6 @@
             // splitContainer1.Panel1
             // 
             splitContainer1.Panel1.Controls.Add(dgvDownloads);
-            
             // 
             // splitContainer1.Panel2
             // 
@@ -144,6 +143,7 @@
             Controls.Add(addbtn);
             Name = "Form1";
             Text = "Form1";
+            Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dgvDownloads).EndInit();
             tabControl1.ResumeLayout(false);
             splitContainer1.Panel1.ResumeLayout(false);

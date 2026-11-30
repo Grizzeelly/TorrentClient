@@ -13,9 +13,13 @@ namespace TorrentClient
         private Dictionary<TorrentManager, DataGridViewRow> _torrentRows = new Dictionary<TorrentManager, DataGridViewRow>();
         private System.Windows.Forms.Timer uitimer = new System.Windows.Forms.Timer();
         private ClientEngine engine = new ClientEngine(new EngineSettings());
+        private string stateFilePath = "engine_state.bin";
+        private bool isClosing = false;
         public Form1()
         {
             InitializeComponent();
+            
+
             dgvDownloads.Columns.Add("colName", "Torrent Adý");
             dgvDownloads.Columns.Add("colProgress", "Ýlerleme");
             dgvDownloads.Columns.Add("colSpeed", "Hýz");
@@ -36,10 +40,10 @@ namespace TorrentClient
             }
             string torrentPath = addPopup.SelectedTorrentFile;
             string UserFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            string defoultSaveFolder = Path.Combine(UserFolder, "Downloads");
+            string defaultSaveFolder = Path.Combine(UserFolder, "Downloads");
 
             Torrent loadedTorrent = await Torrent.LoadAsync(torrentPath);
-            TorrentManager downloadManager = await engine.AddAsync(loadedTorrent, defoultSaveFolder);
+            TorrentManager downloadManager = await engine.AddAsync(loadedTorrent, defaultSaveFolder);
             await downloadManager.StartAsync();
 
             int rowindex = dgvDownloads.Rows.Add(
@@ -70,6 +74,54 @@ namespace TorrentClient
         private void dgvDownloads_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        protected override async void OnFormClosing(FormClosingEventArgs e)
+        {
+
+            if (isClosing)
+            {
+                base.OnFormClosing(e);
+                return;
+            }
+
+            e.Cancel = true;
+            isClosing = true;
+            uitimer.Stop();
+            
+            if (engine != null)
+            {
+                await engine.StopAllAsync();
+                await engine.SaveStateAsync(stateFilePath);
+                engine.Dispose();
+            }
+
+            this.Close();
+        }
+
+        private async void Form1_Load(object sender, EventArgs e)
+        {
+            if(File.Exists(stateFilePath))
+            {
+                if (engine != null)
+                {
+                    engine.Dispose();
+                }
+
+                engine = await ClientEngine.RestoreStateAsync(stateFilePath);
+                foreach (TorrentManager manager in engine.Torrents)
+                {
+                    int rowIndex = dgvDownloads.Rows.Add(
+                        manager.Name,
+                        $"{manager.Progress:F1}%",
+                        "0 KB/s",
+                        manager.State.ToString()
+                    );
+
+                    _torrentRows[manager] = dgvDownloads.Rows[rowIndex];
+                    await manager.StartAsync();
+                }
+            }
         }
     }
 }
