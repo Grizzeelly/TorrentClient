@@ -62,6 +62,7 @@
             hstbtn.TabIndex = 1;
             hstbtn.Text = "İndirme Geçmişi";
             hstbtn.UseVisualStyleBackColor = true;
+            hstbtn.Click += hstbtn_Click;
             // 
             // dgvDownloads
             // 

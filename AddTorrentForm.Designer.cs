@@ -30,10 +30,12 @@
         {
             BtnClose = new Button();
             BtnConfirm = new Button();
-            textBox1 = new TextBox();
+            downloadpath = new TextBox();
             torrentpath = new TextBox();
             BtnExpT = new Button();
             BtnExpD = new Button();
+            label1 = new Label();
+            label2 = new Label();
             SuspendLayout();
             // 
             // BtnClose
@@ -56,12 +58,12 @@
             BtnConfirm.UseVisualStyleBackColor = true;
             BtnConfirm.Click += BtnConfirm_Click;
             // 
-            // textBox1
+            // downloadpath
             // 
-            textBox1.Location = new Point(31, 84);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(330, 23);
-            textBox1.TabIndex = 2;
+            downloadpath.Location = new Point(31, 84);
+            downloadpath.Name = "downloadpath";
+            downloadpath.Size = new Size(330, 23);
+            downloadpath.TabIndex = 2;
             // 
             // torrentpath
             // 
@@ -88,16 +90,37 @@
             BtnExpD.TabIndex = 5;
             BtnExpD.Text = "Göz At";
             BtnExpD.UseVisualStyleBackColor = true;
+            BtnExpD.Click += BtnExpD_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(43, 13);
+            label1.Name = "label1";
+            label1.Size = new Size(135, 15);
+            label1.TabIndex = 6;
+            label1.Text = "Bir .torrent dosyası seçin";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(43, 66);
+            label2.Name = "label2";
+            label2.Size = new Size(134, 15);
+            label2.TabIndex = 7;
+            label2.Text = "İndirilecek Klasörü Seçin";
             // 
             // AddTorrentForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(484, 181);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(BtnExpD);
             Controls.Add(BtnExpT);
             Controls.Add(torrentpath);
-            Controls.Add(textBox1);
+            Controls.Add(downloadpath);
             Controls.Add(BtnConfirm);
             Controls.Add(BtnClose);
             Name = "AddTorrentForm";
@@ -111,9 +134,11 @@
 
         private Button BtnClose;
         private Button BtnConfirm;
-        private TextBox textBox1;
+        private TextBox downloadpath;
         private TextBox torrentpath;
         private Button BtnExpT;
         private Button BtnExpD;
+        private Label label1;
+        private Label label2;
     }
 }

@@ -12,13 +12,14 @@ namespace TorrentClient
     {
         private Dictionary<TorrentManager, DataGridViewRow> _torrentRows = new Dictionary<TorrentManager, DataGridViewRow>();
         private System.Windows.Forms.Timer uitimer = new System.Windows.Forms.Timer();
+        Dictionary<char, char> chararray = new Dictionary<char, char>();
         private ClientEngine engine = new ClientEngine(new EngineSettings());
         private string stateFilePath = "engine_state.bin";
         private bool isClosing = false;
         public Form1()
         {
             InitializeComponent();
-            
+
 
             dgvDownloads.Columns.Add("colName", "Torrent Adý");
             dgvDownloads.Columns.Add("colProgress", "Ýlerleme");
@@ -39,11 +40,11 @@ namespace TorrentClient
                 return;
             }
             string torrentPath = addPopup.SelectedTorrentFile;
-            string UserFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            string defaultSaveFolder = Path.Combine(UserFolder, "Downloads");
+            string downloadPath = addPopup.SelectedDownloadFile;
+
 
             Torrent loadedTorrent = await Torrent.LoadAsync(torrentPath);
-            TorrentManager downloadManager = await engine.AddAsync(loadedTorrent, defaultSaveFolder);
+            TorrentManager downloadManager = await engine.AddAsync(loadedTorrent, downloadPath);
             await downloadManager.StartAsync();
 
             int rowindex = dgvDownloads.Rows.Add(
@@ -88,7 +89,7 @@ namespace TorrentClient
             e.Cancel = true;
             isClosing = true;
             uitimer.Stop();
-            
+
             if (engine != null)
             {
                 await engine.StopAllAsync();
@@ -101,7 +102,7 @@ namespace TorrentClient
 
         private async void Form1_Load(object sender, EventArgs e)
         {
-            if(File.Exists(stateFilePath))
+            if (File.Exists(stateFilePath))
             {
                 if (engine != null)
                 {
@@ -122,6 +123,12 @@ namespace TorrentClient
                     await manager.StartAsync();
                 }
             }
+        }
+
+        private void hstbtn_Click(object sender, EventArgs e)
+        {
+            DownloadHistory history = new DownloadHistory();
+            DialogResult histR = history.ShowDialog();
         }
     }
 }

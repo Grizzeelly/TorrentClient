@@ -17,9 +17,18 @@ namespace TorrentClient
         {
             get { return torrentpath.Text; }
         }
+
+        public string SelectedDownloadFile
+        {
+            get { return downloadpath.Text; }
+        }
         public AddTorrentForm()
         {
             InitializeComponent();
+
+            string UserFolder = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string defaultSaveFolder = Path.Combine(UserFolder, "Downloads");
+            downloadpath.Text = defaultSaveFolder;
         }
 
         private void BtnExpT_Click(object sender, EventArgs e)
@@ -34,6 +43,21 @@ namespace TorrentClient
             {
 
                 torrentpath.Text = filePicker.FileName;
+            }
+        }
+
+        private void BtnExpD_Click(object sender, EventArgs e)
+        {
+            FolderBrowserDialog folderPicker = new FolderBrowserDialog();
+
+
+
+            DialogResult result = folderPicker.ShowDialog();
+
+            if (result == DialogResult.OK)
+            {
+
+                downloadpath.Text = folderPicker.SelectedPath;
             }
         }
 
@@ -54,5 +78,7 @@ namespace TorrentClient
             this.DialogResult = DialogResult.Cancel;
             this.Close();
         }
+
+       
     }
 }
